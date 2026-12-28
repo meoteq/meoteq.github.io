@@ -52,6 +52,7 @@ The four mood-board images used while choosing layout and colours lived only in 
 - Focus: `:focus-visible` draws a dash-dot ring from a 9-sliced inline SVG tile via `border-image`; headings focused by panel switching use `tabindex="-1"` without a ring. Forced-colors mode falls back to a native outline.
 - Without JS both panels are visible in order and the static poster is shown.
 - No decorative borders: cards, buttons, icon tiles and the banner are separated by surface tones only. The dash-dot `:focus-visible` ring is kept for keyboard users.
+- Project actions and the external GitHub link use Material Symbols Rounded icons (`folder_code` for Repository, `download` for Download, `open_in_new` for the GitHub link), loaded from the same Google Fonts request as the text fonts.
 - Layout: single-screen viewport (`100dvh`) with JS, so no vertical scroll on desktop and common phone sizes. On desktop with enough height (≥768 px) the page follows the wireframe grid: a full-column 16:9 banner, then a narrow nav column (selected item underlined, no chip) beside the content column, with the contact buttons at the bottom right. On shorter desktop windows and phones the banner keeps 16:9 and scales down with viewport height so the content still fits; project cards sit in two columns on desktop and stack on mobile. Without JS the page is not height-locked. At ≤760 px the sidebar becomes a horizontal nav above the content.
 
 ## GitHub Pages

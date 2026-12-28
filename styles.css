@@ -94,6 +94,38 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+/* Material Symbols Rounded icons (button actions, external-link cue) */
+.material-symbols-rounded {
+  flex: none;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+
+.btn-filled .material-symbols-rounded {
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+.more-link .material-symbols-rounded {
+  font-size: 16px;
+}
+
 /* keyboard focus: dash-dot ring drawn by a 9-slice SVG border on a pseudo-element */
 :where(a, button):focus-visible {
   outline: 2px solid transparent;
