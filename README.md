@@ -46,7 +46,7 @@ The four mood-board images used while choosing layout and colours lived only in 
 ## Design notes
 
 - Palette: Material 3 Expressive dark tokens generated from the orange seed `#FF9800` (surface `#170c01`, primary `#ffca99`, primaryContainer `#fdb975`). Every visible accent, icon and dot uses the orange primary/secondary tones; the generated blue-tertiary tokens stay unused. Dark theme only; no toggle, no settings, no `localStorage`.
-- Type: headings (h1–h3: panel titles and project names) use Google Sans Code; body copy, nav, captions, buttons and footer use Google Sans.
+- Type: headings (h1–h3: panel titles and project names) use Google Sans Code; body copy, nav, captions, buttons and footer use Google Sans (the © line in the footer uses Google Sans Code).
 - Shape: banner 28 px, cards 20 px, buttons 12 px, active nav item is a pill.
 - Motion: no CSS `transition`, `animation`, or `@keyframes`. Hover/focus change colour instantly and panels switch instantly. The banner video is the only moving element.
 - Focus: `:focus-visible` draws a dash-dot ring from a 9-sliced inline SVG tile via `border-image`; headings focused by panel switching use `tabindex="-1"` without a ring. Forced-colors mode falls back to a native outline.
@@ -57,7 +57,16 @@ The four mood-board images used while choosing layout and colours lived only in 
 
 ## GitHub Pages
 
-`pages.yml` deploys the repository root as a static site via GitHub Actions when `main` receives a push (or when run manually). The repository has only been initialised and committed locally; nothing has been pushed or deployed.
+`.github/workflows/pages.yml` publishes the repository root as a static site with GitHub Actions on every push to `main` (and on manual dispatch). All asset paths are relative, so the same files work at `https://meoteq.github.io` (repository `meoteq.github.io`) and under any project path or custom domain.
+
+One-time setup:
+
+1. Create an empty **public** repository `meoteq.github.io` on GitHub (no README, no .gitignore, no license).
+2. In the repository open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+3. Push the local `main` branch with the `origin` remote pointed at `git@github.com:meoteq/meoteq.github.io.git` (or use HTTPS).
+4. The workflow builds nothing and uploads the repository root; the site appears at `https://meoteq.github.io/` once the run finishes.
+
+If a workflow run starts before step 2, open the failed run and use **Re-run all jobs** after enabling Pages.
 
 ## References
 

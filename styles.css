@@ -537,7 +537,7 @@ html:not(.js) .panel + .panel {
 .copyright {
   margin: 0;
   color: var(--on-surface-variant);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.4;
   white-space: nowrap;
