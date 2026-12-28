@@ -1,40 +1,40 @@
-/* Meo — dark-only Material 3 Expressive (cyan seed #00BCD4). Every state change is instant. */
+/* Meo — dark-only Material 3 Expressive (orange seed #FF9800). Every state change is instant. */
 
 :root {
   color-scheme: dark;
 
-  --primary: #caf5ff;
-  --on-primary: #00626f;
-  --primary-container: #9cecfd;
-  --on-primary-container: #005965;
-  --secondary: #cfc1da;
-  --on-secondary: #463c50;
-  --secondary-container: #2b2234;
-  --on-secondary-container: #ac9fb7;
-  --tertiary: #e1b6ff;
-  --on-tertiary: #572b7a;
-  --tertiary-container: #d7a5fc;
-  --on-tertiary-container: #4d206f;
-  --surface: #001016;
-  --on-surface: #c6ebfb;
-  --on-surface-variant: #8cb1bf;
-  --surface-variant: #002a35;
-  --outline: #577b88;
-  --outline-variant: #284d59;
-  --inverse-surface: #f2fbff;
-  --inverse-on-surface: #46585f;
-  --inverse-primary: #006977;
+  --primary: #ffca99;
+  --on-primary: #6c3e02;
+  --primary-container: #fdb975;
+  --on-primary-container: #603600;
+  --secondary: #bec6dc;
+  --on-secondary: #384052;
+  --secondary-container: #1d2636;
+  --on-secondary-container: #9ba4b9;
+  --tertiary: #a5c8ff;
+  --on-tertiary: #00417a;
+  --tertiary-container: #8cbbff;
+  --on-tertiary-container: #003769;
+  --surface: #170c01;
+  --on-surface: #ffe1bc;
+  --on-surface-variant: #c8a578;
+  --surface-variant: #362202;
+  --outline: #8e7048;
+  --outline-variant: #5c431f;
+  --inverse-surface: #fff8f4;
+  --inverse-on-surface: #64523b;
+  --inverse-primary: #865319;
   --surface-container-lowest: #000000;
-  --surface-container-low: #00161d;
-  --surface-container: #001d25;
-  --surface-container-high: #00232d;
-  --surface-container-highest: #002a35;
+  --surface-container-low: #1e1101;
+  --surface-container: #261601;
+  --surface-container-high: #2e1c01;
+  --surface-container-highest: #362202;
 
   --font-sans: "Google Sans", "Google Sans Text", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* dash-dot focus ring: 16x16 SVG tile (dash 7, gap 3, dot 2, gap 3), 9-sliced with border-image */
-  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%23caf5ff' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%23ffca99' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
 }
 
 *,
