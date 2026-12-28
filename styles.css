@@ -450,36 +450,6 @@ html:not(.js) .panel + .panel {
   line-height: 1.5;
 }
 
-.project-meta {
-  margin: 0 0 clamp(8px, 1.5dvh, 14px);
-  color: var(--on-surface-variant);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  line-height: 1.55;
-}
-
-.project-meta .lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--on-surface);
-}
-
-.lang-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.lang-ts {
-  background: var(--primary-container);
-}
-
-.lang-rust {
-  background: var(--tertiary);
-}
-
 .project-actions {
   display: flex;
   flex-wrap: wrap;
@@ -701,11 +671,6 @@ html:not(.js) .panel + .panel {
     line-height: 1.45;
   }
 
-  .project-meta {
-    margin-bottom: 6px;
-    font-size: 11.5px;
-    line-height: 1.5;
-  }
 
   .project .btn {
     padding: 0 12px;
@@ -812,10 +777,6 @@ html:not(.js) .panel + .panel {
     line-height: 1.4;
   }
 
-  .project-meta {
-    margin-bottom: 4px;
-    font-size: 11px;
-  }
 
   .footer {
     gap: 4px;
@@ -871,10 +832,6 @@ html:not(.js) .panel + .panel {
     line-height: 1.34;
   }
 
-  .project-meta {
-    margin-bottom: 3px;
-    font-size: 10.5px;
-  }
 
   .footer {
     gap: 3px;
@@ -957,11 +914,6 @@ html:not(.js) .panel + .panel {
     line-height: 1.42;
   }
 
-  .project-meta {
-    margin-bottom: 4px;
-    font-size: 11px;
-    line-height: 1.45;
-  }
 
   .project-actions {
     gap: 6px;
@@ -1096,11 +1048,6 @@ html:not(.js) .panel + .panel {
     line-height: 1.38;
   }
 
-  .project-meta {
-    margin-bottom: 5px;
-    font-size: 11px;
-    line-height: 1.4;
-  }
 
   .project-actions {
     gap: 6px;
