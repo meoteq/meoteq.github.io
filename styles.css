@@ -236,22 +236,6 @@ a:hover {
   min-width: 0;
 }
 
-.wordmark {
-  display: inline-block;
-  padding: 3px 2px;
-  color: var(--on-surface);
-  font-family: var(--font-sans);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-decoration: none;
-}
-
-.wordmark:hover {
-  color: var(--primary-container);
-}
-
 .nav ul {
   display: flex;
   flex-direction: column;
@@ -610,11 +594,6 @@ html:not(.js) .panel + .panel {
     margin-bottom: 8px;
   }
 
-  .wordmark {
-    font-size: 25px;
-    padding: 0 2px;
-  }
-
   .nav ul {
     flex-direction: row;
     gap: 2px;
@@ -888,10 +867,6 @@ html:not(.js) .panel + .panel {
     gap: 14px;
   }
 
-  .wordmark {
-    font-size: 28px;
-  }
-
   .nav a {
     font-size: 14px;
   }
@@ -1019,11 +994,6 @@ html:not(.js) .panel + .panel {
   .sidebar {
     top: 12px;
     gap: 14px;
-  }
-
-  .wordmark {
-    padding: 0 2px;
-    font-size: 28px;
   }
 
   .nav ul {
