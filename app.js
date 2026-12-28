@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  // single-screen layout only applies when JS can hide the inactive panel
+  document.documentElement.classList.add("js");
+
   /* ---------------------------------------------------------------------
      Hash panels: #about / #projects switch instantly, no reload.
      Without JS both sections simply stay visible in the document.
