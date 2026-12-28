@@ -79,13 +79,12 @@
   };
 
   const poster = document.getElementById("banner-poster");
-  const phaseLabel = document.getElementById("banner-phase");
   const videoEls = [
     document.getElementById("banner-video-a"),
     document.getElementById("banner-video-b"),
   ];
 
-  if (poster && phaseLabel && videoEls[0] && videoEls[1]) {
+  if (poster && videoEls[0] && videoEls[1]) {
     const probe = document.createElement("video");
     const PREFERRED_EXT = probe.canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4";
     const clipUrl = (phase, ext) => `./assets/banner/${phase}.${ext}`;
@@ -242,7 +241,6 @@
 
       if (dominant !== state.dominant) {
         state.dominant = dominant;
-        phaseLabel.textContent = dominant;
         poster.src = clipUrl(dominant, "webp");
       }
 

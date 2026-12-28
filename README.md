@@ -49,7 +49,8 @@ The four mood-board images used while choosing layout and colours lived only in 
 - Shape: banner 28 px, cards 20 px, buttons 12 px, active nav item is a pill.
 - Motion: no CSS `transition`, `animation`, or `@keyframes`. Hover/focus change colour instantly and panels switch instantly. The banner video is the only moving element.
 - Focus: `:focus-visible` draws a dash-dot ring from a 9-sliced inline SVG tile via `border-image`; headings focused by panel switching use `tabindex="-1"` without a ring. Forced-colors mode falls back to a native outline.
-- Without JS both panels are visible in order and the static poster/chip is shown.
+- Without JS both panels are visible in order and the static poster is shown.
+- No decorative borders: cards, buttons, icon tiles and the banner are separated by surface tones only. The dash-dot `:focus-visible` ring is kept for keyboard users.
 - Layout: single-screen viewport (`100dvh`) with JS, so no vertical scroll on desktop and common phone sizes. 960 px container, 190 px sidebar, ~660 px content column; the banner keeps 16:9 and scales down with viewport height, project cards sit in two columns on desktop and stack on mobile, and the footer stays at the bottom. Height media queries tighten spacing on short viewports; extremely short windows simply fall back to normal scrolling. Without JS the page is not height-locked. At ≤760 px the sidebar becomes a horizontal nav above the content.
 
 ## GitHub Pages
