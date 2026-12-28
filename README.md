@@ -45,7 +45,7 @@ The four mood-board images used while choosing layout and colours lived only in 
 
 ## Design notes
 
-- Palette: Material 3 Expressive dark tokens generated from the orange seed `#FF9800` (surface `#170c01`, primary `#ffca99`, primaryContainer `#fdb975`, tertiary `#a5c8ff`). Dark theme only; no toggle, no settings, no `localStorage`.
+- Palette: Material 3 Expressive dark tokens generated from the orange seed `#FF9800` (surface `#170c01`, primary `#ffca99`, primaryContainer `#fdb975`). Every visible accent, icon and dot uses the orange primary/secondary tones; the generated blue-tertiary tokens stay unused. Dark theme only; no toggle, no settings, no `localStorage`.
 - Type: headings (h1–h3: panel titles and project names) use Google Sans Code; body copy, nav, captions, buttons and footer use Google Sans.
 - Shape: banner 28 px, cards 20 px, buttons 12 px, active nav item is a pill.
 - Motion: no CSS `transition`, `animation`, or `@keyframes`. Hover/focus change colour instantly and panels switch instantly. The banner video is the only moving element.
