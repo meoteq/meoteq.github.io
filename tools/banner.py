@@ -861,7 +861,19 @@ def draw_bridge_lamps(px, P, phase, glow):
             add_glow(glow, x, top + 2, 7, gc, st * 0.34)
 
 
-def draw_bridge(px, P, phase, glow):
+BRIDGE_TRAFFIC = ((27, 89, "car"), (68, 90, "bus"), (119, 89, "car"))
+
+
+def draw_traffic(px, P, phase, f):
+    for start, y, kind in BRIDGE_TRAFFIC:
+        width = 13 if kind == "bus" else 6
+        left = -(width + 1)
+        length = 160 - left
+        x = left + ((start - left + f * length / float(FRAMES)) % length)
+        draw_vehicle(px, P, phase, int(round(x)), y, kind)
+
+
+def draw_bridge(px, P, phase):
     br = {k: rgb(v) for k, v in P["br"].items()}
     st = [rgb(c) for c in P["stone"]]
     iron = [rgb(c) for c in P["iron"]]
@@ -1003,13 +1015,6 @@ def draw_bridge(px, P, phase, glow):
     # subtle road highlight along the deck
     for x in range(0, 161, 2):
         put(px, x, 96, mix(br["deck_hi"], br["deck"], 0.35))
-
-    # traffic
-    draw_vehicle(px, P, phase, 27, 89, "car")
-    draw_vehicle(px, P, phase, 68, 90, "bus")
-    draw_vehicle(px, P, phase, 119, 89, "car")
-
-    draw_bridge_lamps(px, P, phase, glow)
 
 # ---------------------------------------------------------------------------
 # Hillside lawn
@@ -2373,11 +2378,14 @@ def build_streaks(P, phase, lamp_info):
 def build_scene(phase):
     P = PAL[phase]
     sky = draw_sky(P, phase)
+    glow = glow_layer()
+    base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bpx = base.load()
+    draw_city(bpx, P, phase)
+    draw_bridge(bpx, P, phase)
     fg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     px = fg.load()
-    glow = glow_layer()
-    draw_city(px, P, phase)
-    draw_bridge(px, P, phase, glow)
+    draw_bridge_lamps(px, P, phase, glow)
     draw_grass(px, P, phase)
     draw_promenade(px, P, phase)
     draw_cathedral(px, P, phase)
@@ -2386,9 +2394,11 @@ def build_scene(phase):
     draw_cypresses(px, P, phase)
     lamp_info = draw_promenade_lamps(px, P, phase, glow)
     fg = Image.alpha_composite(fg, glow)
+    full = Image.alpha_composite(base, fg)
     streaks = build_streaks(P, phase, lamp_info)
     boats = {dy: build_boat(P, phase, dy) for dy in (0, 1)}
-    return dict(phase=phase, P=P, sky=sky, fg=fg, fg_px=fg.load(), streaks=streaks, boats=boats)
+    return dict(phase=phase, P=P, sky=sky, base=base, fg=fg, full=full, fg_px=full.load(),
+                streaks=streaks, boats=boats)
 
 
 def render_frame(scene, f):
@@ -2402,6 +2412,10 @@ def render_frame(scene, f):
     bob = 1 if math.sin(2 * TAU * f / FRAMES + 0.5) > 0.55 else 0
     draw_hull_shadow(bgpx, P, phase, f, bob)
     im = bg.copy()
+    im.paste(scene["base"], (0, 0), scene["base"])
+    cars = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_traffic(cars.load(), P, phase, f)
+    im.paste(cars, (0, 0), cars)
     im.paste(scene["fg"], (0, 0), scene["fg"])
     im.paste(scene["boats"][bob], (0, 0), scene["boats"][bob])
     draw_smoke(im.load(), P, phase, f, bob)
