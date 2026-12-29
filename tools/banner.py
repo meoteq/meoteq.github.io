@@ -271,11 +271,11 @@ def bank_at(t):
 OUTER = [(x + nx * (w + 0.3), y + ny * (w + 0.3)) for x, y, nx, ny, w in BANK]
 OUTER_EDGE = [(x, y) for x, y, *_ in BANK] + [(x + nx * w, y + ny * w) for x, y, nx, ny, w in BANK][::-1]
 WATER_POLY = [(0, WATER_TOP), (127, WATER_TOP)] + [(x, y + WALL_H) for x, y, *_ in BANK] + [(0, 180)]
-HILL_TOP = [(320, 115), (302, 107), (286, 98), (272, 92), (258, 90), (244, 92), (228, 95),
-            (214, 96), (200, 94), (180, 91), (162, 94), (148, 100), (136, 106)]
+HILL_TOP = [(320, 110), (310, 101), (300, 92), (288, 83), (276, 79), (264, 79), (252, 82),
+            (240, 88), (228, 93), (214, 96), (200, 94), (180, 91), (162, 94), (148, 100), (136, 106)]
 GRASS_POLY = ([(OUTER[0][0], OUTER[0][1])] + [(136, 106), (148, 100), (162, 94), (180, 91), (200, 94),
-              (214, 96), (228, 95), (244, 92), (258, 90), (272, 92), (286, 98), (302, 107), (320, 115),
-              (320, 180), (320, 186)]
+              (214, 96), (228, 93), (240, 88), (252, 82), (264, 79), (276, 79), (288, 83), (300, 92),
+              (310, 101), (320, 110), (320, 180), (320, 186)]
               + [tuple(p) for p in reversed(OUTER)])
 
 
@@ -315,8 +315,9 @@ def edge_point(t, extra):
 
 
 # hillside stairway from the promenade bend up to the park (from the references)
-STAIR_A = (244.0, 128.5)
-STAIR_B = (278.0, 103.0)
+# Long, broad diagonal flight across the lawn like the reference photo.
+STAIR_A = (243.5, 128.8)
+STAIR_B = (288.5, 99.0)
 _stx, _sty = STAIR_B[0] - STAIR_A[0], STAIR_B[1] - STAIR_A[1]
 _stl = math.hypot(_stx, _sty)
 STAIR_U = (_stx / _stl, _sty / _stl)
@@ -324,8 +325,8 @@ STAIR_N = (-STAIR_U[1], STAIR_U[0])
 
 
 def stair_point(t, side):
-    """side -1..1 across the stair width; width tapers 11px -> 7px."""
-    half = 5.8 - 2.0 * t
+    """side -1..1 across the stair width; width tapers 14px -> 10px."""
+    half = 7.2 - 2.4 * t
     px = STAIR_A[0] + STAIR_U[0] * _stl * t + STAIR_N[0] * side * half
     py = STAIR_A[1] + STAIR_U[1] * _stl * t + STAIR_N[1] * side * half
     return px, py
@@ -1108,7 +1109,6 @@ def draw_stairs(px, P, phase):
     path_hi, path_mid, path_dk, curb, curb_dk = [rgb(c) for c in P["path"]]
     st = [rgb(c) for c in P["stone"]]
     iron = [rgb(c) for c in P["iron"]]
-    gold = rgb(P["gold"][1])
     ux, uy = STAIR_U
     nx, ny = STAIR_N
 
@@ -1118,9 +1118,9 @@ def draw_stairs(px, P, phase):
     # small paved landing where the flight meets the promenade
     lx0, ly0 = pt(0.0, -1.0)
     rx0, ry0 = pt(0.0, 1.0)
-    apron = [(lx0 - ux * 5.0 - nx * 1.8, ly0 - uy * 5.0 - ny * 1.8),
+    apron = [(lx0 - ux * 6.0 - nx * 1.8, ly0 - uy * 6.0 - ny * 1.8),
              pt(0.0, -1.06), pt(0.03, 1.06),
-             (rx0 - ux * 5.0 + nx * 1.8, ry0 - uy * 5.0 + ny * 1.8)]
+             (rx0 - ux * 6.0 + nx * 1.8, ry0 - uy * 6.0 + ny * 1.8)]
     am = poly_mask(apron)
     for y in range(H):
         for x in range(W):
@@ -1133,25 +1133,21 @@ def draw_stairs(px, P, phase):
     # stair body
     poly = [pt(0.0, -1.0), pt(1.0, -1.0), pt(1.0, 1.0), pt(0.0, 1.0)]
     sm = poly_mask(poly)
-    body = mix(st[0], path_mid, 0.52)
-    body_dk = mix(st[2], curb_dk, 0.30)
-    body_hi = mix(path_hi, st[0], 0.45)
+    body = mix(path_hi, st[0], 0.38)
+    body_mid = mix(path_mid, path_hi, 0.34)
+    body_dk = mix(path_mid, path_dk, 0.36)
+    body_hi = mix(path_hi, (255, 255, 255), 0.22)
     for y in range(H):
         for x in range(W):
             if sm.getpixel((x, y)):
                 put(px, x, y, body)
-    # side cheeks
-    for side in (-1.0, 1.0):
-        for i in range(41):
-            x, y = pt(i / 40.0, side)
-            put(px, x, y, body_dk if side > 0 else mix(body_dk, path_dk, 0.35))
-    # regular step treads and risers (one bright nosing + one dark riser per step)
-    nsteps = 15
+    # alternating shallow treads and risers: salmon-beige paving with crisp step lines
+    nsteps = 20
     for s in range(nsteps):
-        for extra, col in ((0.20, body_hi), (0.62, mix(body_dk, body, 0.18))):
+        for extra, col, shrink in ((0.16, body_hi, 0.72), (0.58, body_dk, 0.74), (0.80, body_mid, 0.80)):
             t = (s + extra) / nsteps
-            lx, ly = pt(t, -1.0)
-            rx, ry = pt(t, 1.0)
+            lx, ly = pt(t, -shrink)
+            rx, ry = pt(t, shrink)
             steps = int(max(abs(rx - lx), abs(ry - ly))) + 1
             for k in range(steps + 1):
                 f = k / float(steps)
@@ -1159,34 +1155,42 @@ def draw_stairs(px, P, phase):
                 y = int(round(ly + (ry - ly) * f))
                 if sm.getpixel((x, y)):
                     put(px, x, y, col)
-    # railings with posts
+    # staggered paving joints on the treads
+    for s in range(1, nsteps, 2):
+        t0 = (s + 0.24) / nsteps
+        t1 = (s + 0.52) / nsteps
+        for side in (-0.34, 0.30):
+            x0, y0 = pt(t0, side)
+            x1, y1 = pt(t1, side)
+            put_line(px, x0, y0, x1, y1, mix(path_mid, path_dk, 0.30))
+    # solid salmon-pink side curbs (like the reference), no railings
     for side in (-1.0, 1.0):
-        outer = [pt(i / 40.0, side * 1.14) for i in range(41)]
-        for i in range(len(outer) - 1):
-            x0, y0 = outer[i]
-            x1, y1 = outer[i + 1]
-            put_line(px, x0, y0 - 2.8, x1, y1 - 2.8, mix(path_hi, st[0], 0.25))
-            put_line(px, x0, y0 - 0.5, x1, y1 - 0.5, body_dk if side > 0 else mix(body_dk, path_dk, 0.3))
-        for s in range(3, 41, 6):
-            x, y = pt(s / 40.0, side * 1.14)
-            put_line(px, x, y - 0.5, x, y - 3.2, curb_dk if side < 0 else mix(curb_dk, iron[0], 0.3))
-            put(px, x, int(round(y - 3.2)), path_hi if phase != "night" else st[0])
-    # newel posts at the foot of the stairs
+        for tt in range(0, 41):
+            t = tt / 40.0
+            for frac, col in ((0.78, mix(curb, path_hi, 0.22)), (0.88, curb), (0.99, curb_dk)):
+                x, y = pt(t, side * frac)
+                x, y = int(round(x)), int(round(y))
+                put(px, x, y, col)
+                if frac == 0.88 and (tt % 2 == 0):
+                    put(px, x, y + (1 if side > 0 else -1), mix(curb, curb_dk, 0.35))
+    # clean paved cap where the flight meets the upper lawn
+    x0, y0 = pt(1.0, -1.0)
+    x1, y1 = pt(1.0, 1.0)
+    put_line(px, x0, y0, x1, y1, curb_dk)
+    # low pink end blocks at the foot of the flight
     for side in (-1.0, 1.0):
-        x, y = pt(0.02, side * 1.16)
+        x, y = pt(0.01, side * 1.04)
         x, y = int(round(x)), int(round(y))
-        vline(px, x, y - 4, y, iron[0])
-        vline(px, x, y - 4, y - 2, iron[1])
-        put(px, x, y - 5, gold)
-        put(px, x, y - 6, mix(gold, path_hi, 0.45))
-        put(px, x - 1, y, iron[0])
-        put(px, x + 1, y, iron[0])
+        box(px, x - 1, y - 1, x + 1, y, curb)
+        put(px, x, y - 2, mix(curb, path_hi, 0.3))
+        put(px, x + 1, y + 1, curb_dk)
 
     # people climbing up and down
     coat = [rgb(P["bld"]["sign"][0]), rgb(P["bld"]["red"][1]), rgb(P["bld"]["white"][0]), rgb(P["gold"][1]),
             rgb(P["bld"]["teal"][1])]
     skin = rgb(P["bld"]["cream"][0]) if phase != "night" else rgb(P["cath"][2])
-    for tt, side, ci in ((0.14, -0.30, 0), (0.31, 0.22, 1), (0.50, -0.16, 2), (0.67, 0.20, 3), (0.83, -0.10, 4)):
+    for tt, side, ci in ((0.12, -0.28, 0), (0.27, 0.24, 1), (0.43, -0.18, 2), (0.58, 0.20, 3),
+                         (0.73, -0.12, 4), (0.88, 0.18, 1)):
         x, y = pt(tt, side)
         x, y = int(round(x)), int(round(y - 1.0))
         col = coat[ci]
@@ -2495,9 +2499,6 @@ def build_scene(phase):
     draw_cypresses(px, P, phase)
     lamp_info = draw_promenade_lamps(px, P, phase, glow)
     draw_stairs(px, P, phase)
-    # shrubs hugging the head of the stairway so it melts into the park
-    tpal = cpal(P, "tree")
-    blob(px, 285.0, 108.5, 4.2, 2.8, tpal, 92, contrast=0.60)
     fg = Image.alpha_composite(fg, glow)
     streaks = build_streaks(P, phase, lamp_info)
     boats = {dy: build_boat(P, phase, dy) for dy in (0, 1)}
