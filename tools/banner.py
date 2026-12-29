@@ -223,7 +223,7 @@ def cpal(P, key):
 
 
 # ---------------------------------------------------------------------------
-# Geometry: river edge + promenade ribbon, water/grass/path masks, stairs
+# Geometry: river edge + promenade ribbon, water/grass/path masks
 
 RIVER_EDGE = [(126, 119), (150, 122), (175, 125), (200, 128), (222, 131), (238, 133.5),
               (246, 137), (247, 141), (243, 145), (235, 149), (224, 154), (211, 159),
@@ -312,24 +312,6 @@ for _x in range(W):
 def edge_point(t, extra):
     x, y, nx, ny, w = bank_at(t)
     return x + nx * (w + 0.3 + extra), y + ny * (w + 0.3 + extra)
-
-
-# hillside stairway from the promenade bend up to the park (from the references)
-# Long, broad diagonal flight across the lawn like the reference photo.
-STAIR_A = (240.7, 127.5)
-STAIR_B = (288.0, 99.8)
-_stx, _sty = STAIR_B[0] - STAIR_A[0], STAIR_B[1] - STAIR_A[1]
-_stl = math.hypot(_stx, _sty)
-STAIR_U = (_stx / _stl, _sty / _stl)
-STAIR_N = (-STAIR_U[1], STAIR_U[0])
-
-
-def stair_point(t, side):
-    """side -1..1 across the stair width; width tapers 10.8px -> 8.2px."""
-    half = 5.4 - 1.3 * t
-    px = STAIR_A[0] + STAIR_U[0] * _stl * t + STAIR_N[0] * side * half
-    py = STAIR_A[1] + STAIR_U[1] * _stl * t + STAIR_N[1] * side * half
-    return px, py
 
 
 # ---------------------------------------------------------------------------
@@ -884,7 +866,7 @@ def draw_bridge(px, P, phase, glow):
     st = [rgb(c) for c in P["stone"]]
     iron = [rgb(c) for c in P["iron"]]
 
-    # --- left bank: stone abutment + smooth sloped revetment (no stairs here) ---
+    # --- left bank: stone abutment + smooth sloped revetment (smooth lawn edge) ---
     box(px, 0, 96, 8, 117, br["pier"])
     for x in range(0, 9):
         if x <= 2:
@@ -1102,87 +1084,7 @@ def draw_grass(px, P, phase):
 
 
 # ---------------------------------------------------------------------------
-# Promenade: paving, curbs, sea wall, rotunda, balustrade, stairs, lamps
-
-def draw_stairs(px, P, phase):
-    """The long park stairway climbing from the promenade bend (see references)."""
-    path_hi, path_mid, path_dk, curb, curb_dk = [rgb(c) for c in P["path"]]
-    st = [rgb(c) for c in P["stone"]]
-    iron = [rgb(c) for c in P["iron"]]
-    ux, uy = STAIR_U
-    nx, ny = STAIR_N
-
-    def pt(t, side):
-        return stair_point(t, side)
-
-    # stair body
-    poly = [pt(0.0, -1.0), pt(1.0, -1.0), pt(1.0, 1.0), pt(0.0, 1.0)]
-    sm = poly_mask(poly)
-    body = mix(path_hi, st[0], 0.38)
-    body_mid = mix(path_mid, path_hi, 0.34)
-    body_dk = mix(path_mid, path_dk, 0.36)
-    body_hi = mix(path_hi, (255, 255, 255), 0.22)
-    for y in range(H):
-        for x in range(W):
-            if sm.getpixel((x, y)):
-                put(px, x, y, body)
-    # alternating shallow treads and risers: salmon-beige paving with crisp step lines
-    nsteps = 20
-    for s in range(nsteps):
-        for extra, col, shrink in ((0.16, body_hi, 0.72), (0.58, body_dk, 0.74), (0.80, body_mid, 0.80)):
-            t = (s + extra) / nsteps
-            lx, ly = pt(t, -shrink)
-            rx, ry = pt(t, shrink)
-            steps = int(max(abs(rx - lx), abs(ry - ly))) + 1
-            for k in range(steps + 1):
-                f = k / float(steps)
-                x = int(round(lx + (rx - lx) * f))
-                y = int(round(ly + (ry - ly) * f))
-                if sm.getpixel((x, y)):
-                    put(px, x, y, col)
-    # staggered paving joints on the treads
-    for s in range(1, nsteps, 2):
-        t0 = (s + 0.24) / nsteps
-        t1 = (s + 0.52) / nsteps
-        for side in (-0.34, 0.30):
-            x0, y0 = pt(t0, side)
-            x1, y1 = pt(t1, side)
-            put_line(px, x0, y0, x1, y1, mix(path_mid, path_dk, 0.30))
-    # solid salmon-pink side curbs (like the reference), no railings
-    for side in (-1.0, 1.0):
-        for tt in range(0, 41):
-            t = tt / 40.0
-            for frac, col in ((0.78, mix(curb, path_hi, 0.22)), (0.88, curb), (0.99, curb_dk)):
-                x, y = pt(t, side * frac)
-                x, y = int(round(x)), int(round(y))
-                put(px, x, y, col)
-                if frac == 0.88 and (tt % 2 == 0):
-                    put(px, x, y + (1 if side > 0 else -1), mix(curb, curb_dk, 0.35))
-    # clean paved caps where the flight meets promenade and upper lawn
-    for x0, y0, x1, y1 in ((pt(0.0, -1.0)[0], pt(0.0, -1.0)[1], pt(0.0, 1.0)[0], pt(0.0, 1.0)[1]),
-                           (pt(1.0, -1.0)[0], pt(1.0, -1.0)[1], pt(1.0, 1.0)[0], pt(1.0, 1.0)[1])):
-        put_line(px, x0, y0, x1, y1, curb_dk)
-        put_line(px, x0, y0 - 1, x1, y1 - 1, curb)
-
-    # people climbing up and down
-    coat = [rgb(P["bld"]["sign"][0]), rgb(P["bld"]["red"][1]), rgb(P["bld"]["white"][0]), rgb(P["gold"][1]),
-            rgb(P["bld"]["teal"][1])]
-    skin = rgb(P["bld"]["cream"][0]) if phase != "night" else rgb(P["cath"][2])
-    for tt, side, ci in ((0.12, -0.28, 0), (0.27, 0.24, 1), (0.43, -0.18, 2), (0.58, 0.20, 3),
-                         (0.73, -0.12, 4), (0.88, 0.18, 1)):
-        x, y = pt(tt, side)
-        x, y = int(round(x)), int(round(y - 1.0))
-        col = coat[ci]
-        # shadow, legs, torso, head
-        put(px, x - 1, y, mix(curb_dk, st[3], 0.4))
-        put(px, x + 1, y, mix(curb_dk, st[3], 0.4))
-        put(px, x, y, iron[0])
-        put(px, x + 1, y, iron[0])
-        box(px, x, y - 3, x + 1, y - 1, col)
-        put(px, x + 1, y - 2, mix(col, iron[0], 0.34))
-        put(px, x, y - 4, skin)
-        put(px, x + 1, y - 4, mix(skin, col, 0.35))
-
+# Promenade: paving, curbs, sea wall, rotunda, balustrade, lamps
 
 def draw_rotunda(px, P, phase):
     roof = rgb(P["cath_roof"])
@@ -2005,7 +1907,7 @@ HILL_TREES = [(157, 97, 9, 8, 31), (165, 94, 10, 9, 32), (174, 93, 10, 9, 33), (
               (160, 103, 7, 5, 38), (170, 102, 7, 5, 39), (181, 103, 7, 5, 40),
               (244, 94, 7, 6, 35), (250, 100, 6, 5, 41),
               (196, 104, 8, 4.5, 42), (211, 104, 6, 4, 43)]
-# darker canopy mass behind the main right-bank trees, kept clear of the stairway lawn
+# darker canopy mass behind the main right-bank trees, kept clear of the open lawn
 FOREST_BACK = [(261, 72, 13, 12, 210), (275, 74, 14, 11, 201), (293, 70, 18, 15, 202),
                (312, 82, 17, 14, 203), (309, 101, 17, 13, 206), (299, 114, 15, 11, 208),
                (317, 125, 13, 11, 209), (294, 108, 10, 9, 213)]
@@ -2103,7 +2005,7 @@ def draw_bushes(px, P, phase):
     for t, extra, rx, ry, seed in ((0.22, 3.0, 5, 3, 71), (0.37, 3.4, 6, 3.5, 72), (0.66, 4.0, 7, 4, 73)):
         x, y = edge_point(t, extra)
         blob(px, x, y, rx, ry, pal, seed, contrast=0.58)
-    # shrubs hugging the foot of the stairway, the rotunda and the hill crest
+    # shrubs along the lawn edge, the rotunda and the hill crest
     for cx, cy, rx, ry, seed, lift in ((298, 112, 6, 3, 81, 0.03),
                                        (130, 126, 6, 3, 84, 0.04), (196, 107, 7, 3.2, 85, 0.02),
                                        (224, 108, 6, 3, 86, 0.02), (306, 140, 7, 4, 87, -0.04)):
@@ -2477,7 +2379,6 @@ def build_scene(phase):
     draw_bushes(px, P, phase)
     draw_cypresses(px, P, phase)
     lamp_info = draw_promenade_lamps(px, P, phase, glow)
-    draw_stairs(px, P, phase)
     fg = Image.alpha_composite(fg, glow)
     streaks = build_streaks(P, phase, lamp_info)
     boats = {dy: build_boat(P, phase, dy) for dy in (0, 1)}
