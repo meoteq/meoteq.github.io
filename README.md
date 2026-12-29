@@ -45,7 +45,7 @@ python3 tools/banner.py --preview 0  # 1280×720 preview stills
 
 ## References
 
-The composition and colours of the embankment started from these Wikimedia Commons photos of Vitebsk. The banner is drawn from scratch in `tools/banner.py`, and no photo pixels are used on the site.
+The composition and colours of the embankment started from these Wikimedia Commons photos of Vitebsk. The banner is drawn from scratch in `tools/banner.py`, and no photo pixels are used on the site. The gray-beige page background (`#f6f5f0`) and desktop fit-zoom approach reference [lazyexec.dev](https://lazyexec.dev).
 
 - “Kirov Bridge in Vitebsk from northwest in 2016” by tjabeljan, CC BY 2.0.
 - “Dvina-vitebsk” by Andrey Schelkunov, CC BY-SA 3.0.
