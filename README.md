@@ -19,6 +19,7 @@ Opening `index.html` from disk also works. Google Fonts is the only external ass
 - `styles.css`: layout, light Material 3 palette, responsive rules and focus styles.
 - `app.js`: hash panel switching, fit zoom and the local-clock banner.
 - `assets/banner/`: four 24-second 1280×720 loops (`dawn`, `day`, `dusk`, `night`) as WebM (VP9) and MP4 (H.264), each with a WebP poster.
+- `assets/icons/`: WebYou and tg-anonymizer app icons.
 - `tools/banner.py`: draws the banner with Pillow and encodes it with ffmpeg.
 - `favicon.svg`: pixel `m` icon.
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
