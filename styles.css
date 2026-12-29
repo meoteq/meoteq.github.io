@@ -183,9 +183,10 @@ a:hover {
 }
 
 .js .wrap {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
+  zoom: var(--z, 1);
+  height: auto;
+  min-height: calc(100vh / var(--z, 1));
+  min-height: calc(100dvh / var(--z, 1));
   gap: clamp(12px, 2.2dvh, 22px);
   padding: clamp(14px, 2.6dvh, 24px) 24px clamp(12px, 2dvh, 20px);
 }
@@ -553,6 +554,7 @@ html:not(.js) .panel + .panel {
 @media (max-width: 760px) {
   .wrap,
   .js .wrap {
+    max-width: none;
     gap: 7px;
     padding: 10px 16px;
   }

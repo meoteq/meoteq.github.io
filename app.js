@@ -4,17 +4,50 @@
   // single-screen layout only applies when JS can hide the inactive panel
   document.documentElement.classList.add("js");
 
-  // fixed 700×768 desktop design, scaled uniformly like lazyexec.dev
+  // uniform fit scaling like lazyexec.dev: fixed 700×768 on desktop, tallest panel on mobile
   const fit = () => {
     const root = document.documentElement;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    if (vw <= 760) {
-      root.style.removeProperty("--z");
+    if (vw > 760) {
+      const z = Math.min(vh / 768, (vw - 16) / 700, 1.6);
+      root.style.setProperty("--z", String(Math.max(0.45, Math.round((Math.floor(z * 100) / 100 - 0.01) * 100) / 100)));
       return;
     }
-    const z = Math.min(vh / 768, (vw - 16) / 700, 1.6);
-    root.style.setProperty("--z", String(Math.max(0.45, Math.round((Math.floor(z * 100) / 100 - 0.01) * 100) / 100)));
+    const wrap = document.querySelector(".wrap");
+    if (!wrap) return;
+    const panels = [...document.querySelectorAll("[data-panel]")];
+    const hidden = panels.map((el) => el.hidden);
+    const prevHeight = wrap.style.height;
+    const prevMinHeight = wrap.style.minHeight;
+    const prevOverflow = root.style.overflowY;
+    root.style.overflowY = "hidden";
+    wrap.style.height = "auto";
+    wrap.style.minHeight = "0";
+    let z = 1;
+    const target = vh - 1;
+    try {
+      for (let pass = 0; pass < 4; pass += 1) {
+        root.style.setProperty("--z", String(z));
+        let height = 0;
+        for (const el of panels) {
+          for (const p of panels) p.hidden = p !== el;
+          height = Math.max(height, wrap.getBoundingClientRect().height);
+        }
+        if (height <= target || z <= 0.45) break;
+        const next = Math.max(0.45, Math.round((Math.floor((z * target) / height * 100) / 100 - 0.01) * 100) / 100);
+        if (next >= z) break;
+        z = next;
+      }
+    } finally {
+      panels.forEach((el, i) => {
+        el.hidden = hidden[i];
+      });
+      wrap.style.height = prevHeight;
+      wrap.style.minHeight = prevMinHeight;
+      root.style.overflowY = prevOverflow;
+    }
+    root.style.setProperty("--z", String(z));
   };
   fit();
   window.addEventListener("resize", fit);

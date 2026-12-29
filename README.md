@@ -17,7 +17,7 @@ Opening `index.html` from disk also works. Google Fonts is the only external ass
 
 - `index.html`: page markup for the banner, nav, About and Projects panels, and footer.
 - `styles.css`: layout, light Material 3 palette, responsive rules and focus styles.
-- `app.js`: hash panel switching, desktop fit zoom and the local-clock banner.
+- `app.js`: hash panel switching, fit zoom and the local-clock banner.
 - `assets/banner/`: four 8-second 1280×720 loops (`dawn`, `day`, `dusk`, `night`) as WebM (VP9) and MP4 (H.264), each with a WebP poster.
 - `tools/banner.py`: draws the banner with Pillow and encodes it with ffmpeg.
 - `favicon.svg`: pixel `m` icon.
