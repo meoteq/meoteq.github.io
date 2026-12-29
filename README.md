@@ -57,7 +57,7 @@ python3 tools/banner.py --preview 0  # 1280×720 stills in /tmp/opencode/banner/
 The repository is already set up. To recreate the setup:
 
 1. Create a public repository named `meoteq.github.io` on GitHub.
-2. Under Settings → Pages → Build and deployment, set Source to GitHub Actions.
+2. Open Settings, then Pages, then Build and deployment, and set Source to GitHub Actions.
 3. Push the `main` branch to `origin`.
 
 If a run starts before Pages is enabled, enable it and re-run the failed workflow.
