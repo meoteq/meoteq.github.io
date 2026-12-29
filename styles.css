@@ -1,40 +1,41 @@
-/* Meo — dark-only Material 3 Expressive (orange seed #FF9800). Every state change is instant. */
+/* Meo — light-only Material 3 Expressive (orange seed #FF9800) on a solid white background. Every state change is instant. */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --primary: #ffca99;
-  --on-primary: #6c3e02;
-  --primary-container: #fdb975;
-  --on-primary-container: #603600;
-  --secondary: #bec6dc;
-  --on-secondary: #384052;
-  --secondary-container: #1d2636;
-  --on-secondary-container: #9ba4b9;
-  --tertiary: #a5c8ff;
-  --on-tertiary: #00417a;
-  --tertiary-container: #8cbbff;
-  --on-tertiary-container: #003769;
-  --surface: #170c01;
-  --on-surface: #ffe1bc;
-  --on-surface-variant: #c8a578;
-  --surface-variant: #362202;
-  --outline: #8e7048;
-  --outline-variant: #5c431f;
-  --inverse-surface: #fff8f4;
-  --inverse-on-surface: #64523b;
-  --inverse-primary: #865319;
-  --surface-container-lowest: #000000;
-  --surface-container-low: #1e1101;
-  --surface-container: #261601;
-  --surface-container-high: #2e1c01;
-  --surface-container-highest: #362202;
+  --primary: #8a5000;
+  --primary-strong: #643a00;
+  --on-primary: #ffffff;
+  --primary-container: #ffdcbe;
+  --on-primary-container: #2d1600;
+  --secondary: #725a3c;
+  --on-secondary: #ffffff;
+  --secondary-container: #f3e0cb;
+  --on-secondary-container: #28180a;
+  --tertiary: #5d5e5f;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #e2e2e2;
+  --on-tertiary-container: #1a1c1c;
+  --surface: #ffffff;
+  --on-surface: #241a0f;
+  --on-surface-variant: #5f4a2e;
+  --surface-variant: #f0e0cd;
+  --outline: #8a7054;
+  --outline-variant: #d5c2a9;
+  --inverse-surface: #3a2e20;
+  --inverse-on-surface: #fff8f3;
+  --inverse-primary: #ffb86b;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fcf7f2;
+  --surface-container: #f8f1e9;
+  --surface-container-high: #f2e9de;
+  --surface-container-highest: #ece2d5;
 
   --font-sans: "Google Sans", "Google Sans Text", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* dash-dot focus ring: 16x16 SVG tile (dash 7, gap 3, dot 2, gap 3), 9-sliced with border-image */
-  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%23ffca99' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%238a5000' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
 }
 
 *,
@@ -90,7 +91,7 @@ a {
 }
 
 a:hover {
-  color: var(--primary-container);
+  color: var(--primary-strong);
   text-decoration-color: currentColor;
 }
 
@@ -292,7 +293,7 @@ a:hover {
 }
 
 .nav a:hover {
-  color: var(--primary);
+  color: var(--primary-strong);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 6px;
@@ -300,7 +301,7 @@ a:hover {
 
 .nav a[aria-current="page"],
 .nav a[aria-current="page"]:hover {
-  color: var(--primary);
+  color: var(--primary-strong);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
@@ -364,7 +365,7 @@ html:not(.js) .panel + .panel {
 }
 
 #about strong.hl {
-  color: var(--primary-container);
+  color: var(--primary);
 }
 
 .about-rule {
@@ -392,7 +393,7 @@ html:not(.js) .panel + .panel {
 }
 
 .say-hi a:hover {
-  color: var(--primary-container);
+  color: var(--primary-strong);
 }
 
 /* ---------- projects ---------- */
@@ -487,12 +488,12 @@ html:not(.js) .panel + .panel {
 }
 
 .btn-filled {
-  background: var(--primary-container);
-  color: var(--on-primary-container);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .btn-filled:hover {
-  background: var(--primary);
+  background: var(--primary-strong);
   color: var(--on-primary);
 }
 
@@ -516,7 +517,7 @@ html:not(.js) .panel + .panel {
 }
 
 .more-link:hover {
-  color: var(--primary-container);
+  color: var(--primary-strong);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
