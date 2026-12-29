@@ -3,7 +3,7 @@
 
 Everything is drawn in code with Pillow (no generated or photographic pixels);
 the four reference mood boards were used only as a guide for layout and colour.
-Renders an 8-second seamless loop per phase at 12 fps, upscales x4 (nearest)
+Renders a 16-second seamless loop per phase at 12 fps, upscales x4 (nearest)
 and encodes WebM/MP4 plus WebP posters into assets/banner/.
 
     python3 tools/banner.py            # full build
@@ -22,6 +22,7 @@ W, H = 320, 180
 SCALE = 4
 FPS = 12
 FRAMES = 96
+LOOP_FRAMES = FRAMES * 2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "banner")
 PREVIEW = "/tmp/opencode/banner/preview"
@@ -869,7 +870,7 @@ def draw_traffic(px, P, phase, f):
         width = 13 if kind == "bus" else 6
         left = -(width + 1)
         length = 160 - left
-        x = left + ((start - left + f * length / float(FRAMES)) % length)
+        x = left + ((start - left + f * length / float(LOOP_FRAMES)) % length)
         draw_vehicle(px, P, phase, int(round(x)), y, kind)
 
 
@@ -2403,14 +2404,15 @@ def build_scene(phase):
 
 def render_frame(scene, f):
     P, phase = scene["P"], scene["phase"]
+    base_f = f % FRAMES
     bg = scene["sky"].copy()
     bgpx = bg.load()
     if phase == "night":
-        draw_stars(bgpx, f)
-    draw_clouds(bgpx, P, f)
-    draw_water(bgpx, scene["fg_px"], P, phase, f, scene["streaks"], WAKE)
-    bob = 1 if math.sin(2 * TAU * f / FRAMES + 0.5) > 0.55 else 0
-    draw_hull_shadow(bgpx, P, phase, f, bob)
+        draw_stars(bgpx, base_f)
+    draw_clouds(bgpx, P, base_f)
+    draw_water(bgpx, scene["fg_px"], P, phase, base_f, scene["streaks"], WAKE)
+    bob = 1 if math.sin(2 * TAU * base_f / FRAMES + 0.5) > 0.55 else 0
+    draw_hull_shadow(bgpx, P, phase, base_f, bob)
     im = bg.copy()
     im.paste(scene["base"], (0, 0), scene["base"])
     cars = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -2418,7 +2420,7 @@ def render_frame(scene, f):
     im.paste(cars, (0, 0), cars)
     im.paste(scene["fg"], (0, 0), scene["fg"])
     im.paste(scene["boats"][bob], (0, 0), scene["boats"][bob])
-    draw_smoke(im.load(), P, phase, f, bob)
+    draw_smoke(im.load(), P, phase, base_f, bob)
     return im
 
 
@@ -2462,7 +2464,7 @@ def build():
             scene = build_scene(phase)
             d = os.path.join(tmp, phase)
             os.makedirs(d, exist_ok=True)
-            for f in range(FRAMES):
+            for f in range(LOOP_FRAMES):
                 upscale(render_frame(scene, f)).save(os.path.join(d, f"f_{f:03d}.png"))
             encode(d, phase)
     finally:

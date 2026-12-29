@@ -95,7 +95,7 @@
   showPanel(panelFromHash(), false);
 
   /* ---------------------------------------------------------------------
-     Banner: four 8-second loops. Weights follow the visitor's local clock.
+     Banner: four 16-second loops. Weights follow the visitor's local clock.
      00:00 night · 05:00 dawn · 08:00 day · 17:30 dusk · 20:30 night
      Only the current phase and the next phase are ever loaded.
      No motion-preference branch: the banner always animates when it can.
@@ -108,7 +108,7 @@
     [1230, "night"],
     [1440, "night"],
   ];
-  const LOOP_SECONDS = 8;
+  const LOOP_SECONDS = 16;
 
   const phaseWeights = (minutes) => {
     const m = ((minutes % 1440) + 1440) % 1440;
