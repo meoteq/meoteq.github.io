@@ -411,7 +411,6 @@ html:not(.js) .panel + .panel {
   height: 40px;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--surface-container-highest);
 }
 
 .project-icon img {
@@ -641,14 +640,9 @@ html:not(.js) .panel + .panel {
   }
 
   .project-icon {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
-  }
-
-  .project-icon svg {
-    width: 22px;
-    height: 22px;
   }
 
   .project-name {
@@ -796,14 +790,9 @@ html:not(.js) .panel + .panel {
   }
 
   .project-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-
-  .project-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
   }
 
   .project-name {
@@ -903,14 +892,9 @@ html:not(.js) .panel + .panel {
   }
 
   .project-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-  }
-
-  .project-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
   }
 
   .project-name {

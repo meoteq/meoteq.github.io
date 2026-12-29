@@ -773,7 +773,7 @@ def draw_city(px, P, phase):
 # Bridge: golden arches, stone piers, lattice railing, ornate double lamps
 
 BRIDGE_LAMPS = ((18, 79), (36, 79), (54, 79), (72, 79), (90, 79), (108, 79), (126, 79), (144, 79))
-BRIDGE_SPANS = ((10, 43, 7.0, 112.0), (59, 97, 7.0, 112.0), (111, 160, 9.0, 113.0))
+BRIDGE_SPANS = ((8, 43, 7.0, 112.0), (59, 97, 7.0, 112.0), (111, 160, 9.0, 113.0))
 BRIDGE_PIERS = (52, 104)
 
 
