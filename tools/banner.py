@@ -1511,7 +1511,7 @@ def draw_cathedral(px, P, phase):
             else:
                 c = deep
             put(px, x, y, c)
-    roof_band(195, 214, 56, 4)
+    roof_band(195, 214, 55, 5)
     box(px, 196, 61, 213, 61, shade)
     hline(px, 196, 213, 62, mix(mid, hi, 0.45))
     # pilasters and cornice dentils
@@ -1650,7 +1650,8 @@ def draw_cathedral(px, P, phase):
     put(px, 222, 17, gold[2])
 
     # ---------------- central facade with gable ----------------
-    for y in range(63, 100):
+    # the bay wall rises to the drum so no sky shows around the gable
+    for y in range(55, 100):
         for x in range(209, 238):
             if x <= 211:
                 c = hi
@@ -1907,6 +1908,7 @@ HILL_TREES = [(157, 97, 9, 8, 31), (165, 94, 10, 9, 32), (174, 93, 10, 9, 33), (
               (160, 103, 7, 5, 38), (170, 102, 7, 5, 39), (181, 103, 7, 5, 40),
               (244, 94, 7, 6, 35), (250, 100, 6, 5, 41),
               (256, 112, 7, 6, 44), (271, 121, 6, 5, 45), (239, 115, 4.5, 4, 46),
+              (270, 107, 6, 5, 47),
               (196, 104, 8, 4.5, 42), (211, 104, 6, 4, 43)]
 # darker canopy mass behind the main right-bank trees, kept clear of the open lawn
 FOREST_BACK = [(261, 72, 13, 12, 210), (275, 74, 14, 11, 201), (293, 70, 18, 15, 202),
