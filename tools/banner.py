@@ -7,7 +7,7 @@ Renders an 8-second seamless loop per phase at 12 fps, upscales x4 (nearest)
 and encodes WebM/MP4 plus WebP posters into assets/banner/.
 
     python3 tools/banner.py            # full build
-    python3 tools/banner.py --preview  # 1280x720 stills in /tmp/opencode/banner/preview
+    python3 tools/banner.py --preview  # 1280x720 preview stills
 """
 import math
 import os

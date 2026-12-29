@@ -38,7 +38,7 @@ You need Python 3 with Pillow (`tools/requirements.txt`) and ffmpeg with `libvpx
 ```sh
 python3 -m pip install -r tools/requirements.txt
 python3 tools/banner.py              # full rebuild (~1 minute), replaces assets/banner/
-python3 tools/banner.py --preview 0  # 1280×720 stills in /tmp/opencode/banner/preview/
+python3 tools/banner.py --preview 0  # 1280×720 preview stills
 ```
 
 `--preview` accepts one or more frame numbers and skips encoding entirely.
