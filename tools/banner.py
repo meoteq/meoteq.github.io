@@ -2410,12 +2410,13 @@ def build_scene(phase):
         full = Image.alpha_composite(full, layer)
     streaks = build_streaks(P, phase, lamp_info)
     boats = {dy: build_boat(P, phase, dy) for dy in (0, 1)}
+    tree_mask, shrub_mask = build_sway_masks()
     return dict(phase=phase, P=P, sky=sky, base=base, ground=ground, trees=trees,
                 shrubs=shrubs, lamps=lamps, glow=glow, full=full, fg_px=full.load(),
-                streaks=streaks, boats=boats)
+                streaks=streaks, boats=boats, tree_mask=tree_mask, shrub_mask=shrub_mask)
 
 
-def sway(layer, f, shift, amp=1.0, cycles=2):
+def sway(layer, mask, f, shift, amp=1.0, cycles=2):
     dx = int(round(amp * math.sin(TAU * cycles * f / LOOP_FRAMES + shift)))
     if dx == 0:
         return layer
@@ -2423,7 +2424,27 @@ def sway(layer, f, shift, amp=1.0, cycles=2):
     out.paste(layer, (dx, 0))
     edge = layer.crop((0, 0, 1, H)) if dx > 0 else layer.crop((W - 1, 0, W, H))
     out.paste(edge, (0, 0) if dx > 0 else (W - 1, 0))
-    return out
+    return Image.composite(layer, out, mask)
+
+
+def build_sway_masks():
+    tree = Image.new("L", (W, H), 0)
+    td = ImageDraw.Draw(tree)
+    for cx, cy, rx, ry, seed in HILL_TREES:
+        base_y = min(178, cy + ry + 5)
+        tw = max(2, int(round(rx * 0.25)))
+        tx0 = int(cx - tw / 2)
+        td.rectangle([tx0 - 1, int(cy + ry * 0.15), tx0 + tw, base_y], fill=255)
+    for cx, cy, rx, ry, seed in FOREST:
+        base_y = min(178, int(cy + ry + 11))
+        tw = max(2, int(round(rx * 0.25)))
+        tx0 = int(cx - tw / 2)
+        td.rectangle([tx0 - 1, int(cy + ry * 0.15), tx0 + tw, base_y], fill=255)
+    shrub = tree.copy()
+    sd = ImageDraw.Draw(shrub)
+    for cx, base, h, seed in CYPRESSES:
+        sd.rectangle([cx - 2, base - 3, cx + 2, base + 2], fill=255)
+    return tree, shrub
 
 
 def render_frame(scene, f):
@@ -2443,9 +2464,9 @@ def render_frame(scene, f):
     draw_traffic(cars.load(), P, phase, f)
     im.paste(cars, (0, 0), cars)
     im.paste(scene["ground"], (0, 0), scene["ground"])
-    trees = sway(scene["trees"], f, 0.0)
+    trees = sway(scene["trees"], scene["tree_mask"], f, 0.0)
     im.paste(trees, (0, 0), trees)
-    shrubs = sway(scene["shrubs"], f, 1.9, amp=0.8)
+    shrubs = sway(scene["shrubs"], scene["shrub_mask"], f, 1.9, amp=0.8)
     im.paste(shrubs, (0, 0), shrubs)
     im.paste(scene["lamps"], (0, 0), scene["lamps"])
     im.paste(scene["glow"], (0, 0), scene["glow"])
