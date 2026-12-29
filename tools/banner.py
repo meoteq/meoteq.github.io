@@ -316,8 +316,8 @@ def edge_point(t, extra):
 
 # hillside stairway from the promenade bend up to the park (from the references)
 # Long, broad diagonal flight across the lawn like the reference photo.
-STAIR_A = (243.5, 128.8)
-STAIR_B = (288.5, 99.0)
+STAIR_A = (245.0, 125.0)
+STAIR_B = (288.0, 99.8)
 _stx, _sty = STAIR_B[0] - STAIR_A[0], STAIR_B[1] - STAIR_A[1]
 _stl = math.hypot(_stx, _sty)
 STAIR_U = (_stx / _stl, _sty / _stl)
@@ -325,8 +325,8 @@ STAIR_N = (-STAIR_U[1], STAIR_U[0])
 
 
 def stair_point(t, side):
-    """side -1..1 across the stair width; width tapers 14px -> 10px."""
-    half = 7.2 - 2.4 * t
+    """side -1..1 across the stair width; width tapers 10.8px -> 8.2px."""
+    half = 5.4 - 1.3 * t
     px = STAIR_A[0] + STAIR_U[0] * _stl * t + STAIR_N[0] * side * half
     py = STAIR_A[1] + STAIR_U[1] * _stl * t + STAIR_N[1] * side * half
     return px, py
@@ -1115,21 +1115,6 @@ def draw_stairs(px, P, phase):
     def pt(t, side):
         return stair_point(t, side)
 
-    # small paved landing where the flight meets the promenade
-    lx0, ly0 = pt(0.0, -1.0)
-    rx0, ry0 = pt(0.0, 1.0)
-    apron = [(lx0 - ux * 6.0 - nx * 1.8, ly0 - uy * 6.0 - ny * 1.8),
-             pt(0.0, -1.06), pt(0.03, 1.06),
-             (rx0 - ux * 6.0 + nx * 1.8, ry0 - uy * 6.0 + ny * 1.8)]
-    am = poly_mask(apron)
-    for y in range(H):
-        for x in range(W):
-            if am.getpixel((x, y)):
-                put(px, x, y, path_mid)
-    for i in (0, 2):
-        a0, a1 = apron[i], apron[(i + 1) % len(apron)]
-        put_line(px, a0[0], a0[1], a1[0], a1[1], curb)
-
     # stair body
     poly = [pt(0.0, -1.0), pt(1.0, -1.0), pt(1.0, 1.0), pt(0.0, 1.0)]
     sm = poly_mask(poly)
@@ -1173,17 +1158,11 @@ def draw_stairs(px, P, phase):
                 put(px, x, y, col)
                 if frac == 0.88 and (tt % 2 == 0):
                     put(px, x, y + (1 if side > 0 else -1), mix(curb, curb_dk, 0.35))
-    # clean paved cap where the flight meets the upper lawn
-    x0, y0 = pt(1.0, -1.0)
-    x1, y1 = pt(1.0, 1.0)
-    put_line(px, x0, y0, x1, y1, curb_dk)
-    # low pink end blocks at the foot of the flight
-    for side in (-1.0, 1.0):
-        x, y = pt(0.01, side * 1.04)
-        x, y = int(round(x)), int(round(y))
-        box(px, x - 1, y - 1, x + 1, y, curb)
-        put(px, x, y - 2, mix(curb, path_hi, 0.3))
-        put(px, x + 1, y + 1, curb_dk)
+    # clean paved caps where the flight meets promenade and upper lawn
+    for x0, y0, x1, y1 in ((pt(0.0, -1.0)[0], pt(0.0, -1.0)[1], pt(0.0, 1.0)[0], pt(0.0, 1.0)[1]),
+                           (pt(1.0, -1.0)[0], pt(1.0, -1.0)[1], pt(1.0, 1.0)[0], pt(1.0, 1.0)[1])):
+        put_line(px, x0, y0, x1, y1, curb_dk)
+        put_line(px, x0, y0 - 1, x1, y1 - 1, curb)
 
     # people climbing up and down
     coat = [rgb(P["bld"]["sign"][0]), rgb(P["bld"]["red"][1]), rgb(P["bld"]["white"][0]), rgb(P["gold"][1]),
