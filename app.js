@@ -4,6 +4,23 @@
   // single-screen layout only applies when JS can hide the inactive panel
   document.documentElement.classList.add("js");
 
+  // fixed 700×768 desktop design, scaled uniformly like lazyexec.dev
+  const fit = () => {
+    const root = document.documentElement;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (vw <= 760) {
+      root.style.removeProperty("--z");
+      return;
+    }
+    const z = Math.min(vh / 768, (vw - 16) / 700, 1.6);
+    root.style.setProperty("--z", String(Math.max(0.45, Math.round((Math.floor(z * 100) / 100 - 0.01) * 100) / 100)));
+  };
+  fit();
+  window.addEventListener("resize", fit);
+  window.visualViewport?.addEventListener("resize", fit);
+  document.fonts?.ready.then(fit);
+
   /* ---------------------------------------------------------------------
      Hash panels: #about / #projects switch instantly, no reload.
      Without JS both sections simply stay visible in the document.

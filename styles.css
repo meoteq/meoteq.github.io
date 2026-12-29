@@ -847,6 +847,10 @@ html:not(.js) .panel + .panel {
 @media (min-width: 761px) {
   .js .wrap {
     max-width: 700px;
+    zoom: var(--z, 1);
+    height: auto;
+    min-height: calc(100vh / var(--z, 1));
+    min-height: calc(100dvh / var(--z, 1));
     gap: 11px;
     padding: 14px 20px 12px;
   }
@@ -875,14 +879,18 @@ html:not(.js) .panel + .panel {
     font-size: 14px;
   }
 
+  .column {
+    gap: 16px;
+  }
+
   .display {
     margin-bottom: 12px;
-    font-size: clamp(2rem, 1.4rem + 1.4vw, 2.5rem);
+    font-size: 2.5rem;
   }
 
   .display-sub {
     margin-bottom: 8px;
-    font-size: clamp(1.75rem, 1.3rem + 1vw, 2.125rem);
+    font-size: 2.125rem;
   }
 
   #about p {
@@ -976,36 +984,3 @@ html:not(.js) .panel + .panel {
   }
 }
 
-/* ---------- short desktop viewports: keep desktop type, tighten spacing and fit the banner ---------- */
-
-@media (min-width: 761px) and (max-height: 767px) {
-  .js .wrap {
-    gap: 7px;
-    padding-top: 10px;
-    padding-bottom: 8px;
-  }
-
-  .banner {
-    width: min(100%, calc((100dvh - 365px) * 16 / 9));
-  }
-
-  .column {
-    gap: 5px;
-  }
-
-  .display {
-    margin-bottom: 8px;
-  }
-
-  #about p {
-    margin-bottom: 8px;
-  }
-
-  .about-rule {
-    margin: 8px 0;
-  }
-
-  .footer {
-    padding-top: 6px;
-  }
-}
