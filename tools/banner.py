@@ -1927,14 +1927,10 @@ CYPRESSES = [(230, 164, 14, 51), (242, 154, 16, 52), (252, 148, 17, 53), (253, 1
              (267, 161, 21, 55), (281, 154, 22, 56), (296, 167, 22, 57), (289, 135, 16, 58)]
 
 
-def deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=None, pal_key="tree"):
-    pal = cpal(P, pal_key)
+def draw_trunk(px, P, cx, cy, rx, ry, base_y):
     trunk_hi, trunk_dk = [rgb(c) for c in P["trunk"]]
-    if base_y is None:
-        base_y = min(179, int(cy + ry + 11))
     tw = max(2, int(round(rx * 0.25)))
     tx0 = int(cx - tw / 2)
-    # trunk and root flare
     vline(px, tx0, int(cy + ry * 0.15), base_y, trunk_dk)
     vline(px, tx0 + 1, int(cy + ry * 0.35), base_y, trunk_hi)
     if tw > 2:
@@ -1942,6 +1938,16 @@ def deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=None, pal_key="tree"):
     if tw > 3:
         vline(px, tx0 - 1, base_y - 3, base_y, trunk_dk)
         vline(px, tx0 + tw, base_y - 2, base_y, trunk_dk)
+
+
+def deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=None, pal_key="tree", trunks=None):
+    pal = cpal(P, pal_key)
+    if base_y is None:
+        base_y = min(179, int(cy + ry + 11))
+    if trunks is not None:
+        draw_trunk(trunks, P, cx, cy, rx, ry, base_y)
+    else:
+        draw_trunk(px, P, cx, cy, rx, ry, base_y)
     # deep shadow mass on the lower right, sunlit crown on the upper left
     blob(px, cx + rx * 0.22, cy + ry * 0.26, rx * 0.78, ry * 0.70, pal[:max(3, len(pal) - 2)], seed + 3,
          contrast=0.52, lift=-0.12)
@@ -1958,12 +1964,13 @@ def deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=None, pal_key="tree"):
             put(px, lx, ly, pal[-1] if hrand(lx, ly, seed) < 0.6 else pal[-2])
 
 
-def cypress(px, P, phase, cx, base_y, h, seed):
+def cypress(px, P, phase, cx, base_y, h, seed, trunks=None):
     pal = cpal(P, "conifer")
     trunk_hi, trunk_dk = [rgb(c) for c in P["trunk"]]
-    vline(px, cx - 1, base_y, base_y + 2, trunk_dk)
-    vline(px, cx, base_y, base_y + 2, trunk_hi)
-    vline(px, cx + 1, base_y, base_y + 2, trunk_dk)
+    tp = trunks if trunks is not None else px
+    vline(tp, cx - 1, base_y, base_y + 2, trunk_dk)
+    vline(tp, cx, base_y, base_y + 2, trunk_hi)
+    vline(tp, cx + 1, base_y, base_y + 2, trunk_dk)
     for i in range(h):
         t = i / float(max(1, h))
         half = int(round(h * 0.225 * ((1 - t) ** 0.60) * min(1.0, 0.40 + i / (h * 0.30))))
@@ -1996,20 +2003,20 @@ def cypress(px, P, phase, cx, base_y, h, seed):
             put(px, cx + max(1, half - 1), y, mix(pal[1], pal[0], 0.4))
 
 
-def draw_forest(px, P, phase):
+def draw_forest(px, P, phase, trunks=None):
     for cx, cy, rx, ry, seed in HILL_TREES:
-        deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=min(178, cy + ry + 5))
+        deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=min(178, cy + ry + 5), trunks=trunks)
     tpal = cpal(P, "tree")
     for cx, cy, rx, ry, seed in FOREST_BACK:
         blob(px, cx, cy, rx, ry, tpal[:5], seed, contrast=0.58, lift=-0.07)
     for cx, cy, rx, ry, seed in FOREST:
         base = min(178, int(cy + ry + 11))
-        deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=base)
+        deciduous(px, P, phase, cx, cy, rx, ry, seed, base_y=base, trunks=trunks)
 
 
-def draw_cypresses(px, P, phase):
+def draw_cypresses(px, P, phase, trunks=None):
     for cx, base, h, seed in CYPRESSES:
-        cypress(px, P, phase, cx, base, h, seed)
+        cypress(px, P, phase, cx, base, h, seed, trunks=trunks)
 
 
 def draw_bushes(px, P, phase):
@@ -2391,11 +2398,11 @@ def build_scene(phase):
     draw_promenade(gpx, P, phase)
     draw_cathedral(gpx, P, phase)
     trees = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    draw_forest(trees.load(), P, phase)
+    draw_forest(trees.load(), P, phase, trunks=gpx)
     shrubs = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     spx = shrubs.load()
     draw_bushes(spx, P, phase)
-    draw_cypresses(spx, P, phase)
+    draw_cypresses(spx, P, phase, trunks=gpx)
     lamps = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     lamp_info = draw_promenade_lamps(lamps.load(), P, phase, glow)
     full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
