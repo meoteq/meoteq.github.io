@@ -935,9 +935,12 @@ def draw_bridge(px, P, phase, glow):
 
     # --- piers ---
     for cx in BRIDGE_PIERS:
-        # cap
+        # cap (meets the deck underside)
         for x in range(cx - 9, cx + 10):
-            put(px, x, 103, br["pier_hi"] if x < cx + 2 else br["pier"])
+            c_top = br["pier_hi"] if x < cx + 2 else br["pier"]
+            put(px, x, 101, c_top)
+            put(px, x, 102, c_top)
+            put(px, x, 103, c_top)
             put(px, x, 104, br["pier_hi"] if x < cx - 2 else (br["pier"] if x < cx + 4 else br["pier_sh"]))
         for y in range(105, 120):
             for x in range(cx - 7, cx + 8):
