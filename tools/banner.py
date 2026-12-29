@@ -316,7 +316,7 @@ def edge_point(t, extra):
 
 # hillside stairway from the promenade bend up to the park (from the references)
 # Long, broad diagonal flight across the lawn like the reference photo.
-STAIR_A = (245.0, 125.0)
+STAIR_A = (240.7, 127.5)
 STAIR_B = (288.0, 99.8)
 _stx, _sty = STAIR_B[0] - STAIR_A[0], STAIR_B[1] - STAIR_A[1]
 _stl = math.hypot(_stx, _sty)
