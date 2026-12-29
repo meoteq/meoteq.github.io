@@ -18,14 +18,14 @@ Opening `index.html` from disk also works. Google Fonts is the only external ass
 - `index.html`: page markup for the banner, nav, About and Projects panels, and footer.
 - `styles.css`: layout, light Material 3 palette, responsive rules and focus styles.
 - `app.js`: hash panel switching, fit zoom and the local-clock banner.
-- `assets/banner/`: four 16-second 1280×720 loops (`dawn`, `day`, `dusk`, `night`) as WebM (VP9) and MP4 (H.264), each with a WebP poster.
+- `assets/banner/`: four 24-second 1280×720 loops (`dawn`, `day`, `dusk`, `night`) as WebM (VP9) and MP4 (H.264), each with a WebP poster.
 - `tools/banner.py`: draws the banner with Pillow and encodes it with ffmpeg.
 - `favicon.svg`: pixel `m` icon.
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
 
 ## Banner
 
-The banner is drawn procedurally in `tools/banner.py`: a 320×180 canvas scaled 4× with nearest-neighbour to 1280×720, with four 16-second loops (192 frames at 12 fps) for night, dawn, day and dusk.
+The banner is drawn procedurally in `tools/banner.py`: a 320×180 canvas scaled 4× with nearest-neighbour to 1280×720, with four 24-second loops (288 frames at 12 fps) for night, dawn, day and dusk.
 
 Phases follow the visitor's local clock, switching at 00:00, 05:00, 08:00, 17:30 and 20:30. During transitions the adjacent loops crossfade; the page loads only the current and next phase. Video is served as WebM (VP9) with an MP4 (H.264) fallback, and a WebP poster stays visible if playback is unavailable.
 

@@ -3,7 +3,7 @@
 
 Everything is drawn in code with Pillow (no generated or photographic pixels);
 the four reference mood boards were used only as a guide for layout and colour.
-Renders a 16-second seamless loop per phase at 12 fps, upscales x4 (nearest)
+Renders a 24-second seamless loop per phase at 12 fps, upscales x4 (nearest)
 and encodes WebM/MP4 plus WebP posters into assets/banner/.
 
     python3 tools/banner.py            # full build
@@ -22,7 +22,7 @@ W, H = 320, 180
 SCALE = 4
 FPS = 12
 FRAMES = 96
-LOOP_FRAMES = FRAMES * 2
+LOOP_FRAMES = FRAMES * 3
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "banner")
 PREVIEW = "/tmp/opencode/banner/preview"
@@ -2384,22 +2384,39 @@ def build_scene(phase):
     bpx = base.load()
     draw_city(bpx, P, phase)
     draw_bridge(bpx, P, phase)
-    fg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    px = fg.load()
-    draw_bridge_lamps(px, P, phase, glow)
-    draw_grass(px, P, phase)
-    draw_promenade(px, P, phase)
-    draw_cathedral(px, P, phase)
-    draw_forest(px, P, phase)
-    draw_bushes(px, P, phase)
-    draw_cypresses(px, P, phase)
-    lamp_info = draw_promenade_lamps(px, P, phase, glow)
-    fg = Image.alpha_composite(fg, glow)
-    full = Image.alpha_composite(base, fg)
+    ground = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gpx = ground.load()
+    draw_bridge_lamps(gpx, P, phase, glow)
+    draw_grass(gpx, P, phase)
+    draw_promenade(gpx, P, phase)
+    draw_cathedral(gpx, P, phase)
+    trees = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_forest(trees.load(), P, phase)
+    shrubs = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    spx = shrubs.load()
+    draw_bushes(spx, P, phase)
+    draw_cypresses(spx, P, phase)
+    lamps = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lamp_info = draw_promenade_lamps(lamps.load(), P, phase, glow)
+    full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for layer in (base, ground, trees, shrubs, lamps, glow):
+        full = Image.alpha_composite(full, layer)
     streaks = build_streaks(P, phase, lamp_info)
     boats = {dy: build_boat(P, phase, dy) for dy in (0, 1)}
-    return dict(phase=phase, P=P, sky=sky, base=base, fg=fg, full=full, fg_px=full.load(),
+    return dict(phase=phase, P=P, sky=sky, base=base, ground=ground, trees=trees,
+                shrubs=shrubs, lamps=lamps, glow=glow, full=full, fg_px=full.load(),
                 streaks=streaks, boats=boats)
+
+
+def sway(layer, f, shift, amp=1.0, cycles=2):
+    dx = int(round(amp * math.sin(TAU * cycles * f / LOOP_FRAMES + shift)))
+    if dx == 0:
+        return layer
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.paste(layer, (dx, 0))
+    edge = layer.crop((0, 0, 1, H)) if dx > 0 else layer.crop((W - 1, 0, W, H))
+    out.paste(edge, (0, 0) if dx > 0 else (W - 1, 0))
+    return out
 
 
 def render_frame(scene, f):
@@ -2418,7 +2435,13 @@ def render_frame(scene, f):
     cars = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw_traffic(cars.load(), P, phase, f)
     im.paste(cars, (0, 0), cars)
-    im.paste(scene["fg"], (0, 0), scene["fg"])
+    im.paste(scene["ground"], (0, 0), scene["ground"])
+    trees = sway(scene["trees"], f, 0.0)
+    im.paste(trees, (0, 0), trees)
+    shrubs = sway(scene["shrubs"], f, 1.9, amp=0.8)
+    im.paste(shrubs, (0, 0), shrubs)
+    im.paste(scene["lamps"], (0, 0), scene["lamps"])
+    im.paste(scene["glow"], (0, 0), scene["glow"])
     im.paste(scene["boats"][bob], (0, 0), scene["boats"][bob])
     draw_smoke(im.load(), P, phase, base_f, bob)
     return im
