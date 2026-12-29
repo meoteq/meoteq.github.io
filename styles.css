@@ -285,7 +285,7 @@ a:hover {
   min-height: 44px;
   padding: 0 2px;
   color: var(--on-surface-variant);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
