@@ -2,42 +2,44 @@
 
 /* Meo — light-only Material 3 Expressive (cyan seed #00BCD4). Every state change is instant. */
 
+/* Meo — light-only Material 3 Expressive (seed #63452C). Every state change is instant. */
+
 :root {
   color-scheme: light;
 
-  --primary: #006874;
-  --primary-strong: #004c57;
-  --on-primary: #ffffff;
-  --primary-container: #9cecfd;
-  --on-primary-container: #001f25;
-  --secondary: #476369;
-  --on-secondary: #ffffff;
-  --secondary-container: #cde7ed;
-  --on-secondary-container: #0b1e22;
-  --tertiary: #5d5f5f;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #e1e4e4;
-  --on-tertiary-container: #1a1c1c;
-  --surface: #f2f6f7;
-  --on-surface: #161d1f;
-  --on-surface-variant: #3a5257;
-  --surface-variant: #d9e4e7;
-  --outline: #60797e;
-  --outline-variant: #b7c8cc;
-  --inverse-surface: #273234;
-  --inverse-on-surface: #f0f4f4;
-  --inverse-primary: #88d2e1;
+  --primary: #914e00;
+  --primary-strong: #6a3700;
+  --on-primary: #fff7f4;
+  --primary-container: #ffb06c;
+  --on-primary-container: #5e3100;
+  --secondary: #4d607d;
+  --on-secondary: #f8f8ff;
+  --secondary-container: #d4e3ff;
+  --on-secondary-container: #40536f;
+  --tertiary: #0462a4;
+  --on-tertiary: #f7f9ff;
+  --tertiary-container: #83bdff;
+  --on-tertiary-container: #003862;
+  --surface: #fff8f4;
+  --on-surface: #4a2b00;
+  --on-surface-variant: #7e5727;
+  --surface-variant: #ffddba;
+  --outline: #9d7240;
+  --outline-variant: #daa971;
+  --inverse-surface: #190b00;
+  --inverse-on-surface: #b69877;
+  --inverse-primary: #f99e4c;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f7fafa;
-  --surface-container: #eff4f4;
-  --surface-container-high: #e8eeee;
-  --surface-container-highest: #e1e7e8;
+  --surface-container-low: #fff1e6;
+  --surface-container: #ffead8;
+  --surface-container-high: #ffe4c9;
+  --surface-container-highest: #ffddba;
 
   --font-sans: "Google Sans", "Google Sans Text", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* dash-dot focus ring: 16x16 SVG tile (dash 7, gap 3, dot 2, gap 3), 9-sliced with border-image */
-  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%23006874' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%23914e00' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
 }
 
 *,
