@@ -478,6 +478,50 @@ def cloud_pixels(discs, base, dx):
                 local = 0.46 - 0.44 * ((y - cy) / ry) - 0.24 * ((x - cx) / rx) - 0.16 * q
                 if local > vals.get((x, y), -9.0):
                     vals[(x, y)] = local
+    if not vals:
+        return vals
+
+    # Close enclosed gaps where neighbouring puffs touch only diagonally or
+    # leave a one-pixel pinch. The sky must never show through the body.
+    xs = [p[0] for p in vals]
+    ys = [p[1] for p in vals]
+    x0, x1 = min(xs) - 1, max(xs) + 1
+    y0, y1 = min(ys) - 1, max(ys) + 1
+    occ = set(vals)
+    outside = set()
+    stack = []
+    for x in range(x0, x1 + 1):
+        for y in (y0, y1):
+            if (x, y) not in occ and (x, y) not in outside:
+                outside.add((x, y))
+                stack.append((x, y))
+    for y in range(y0, y1 + 1):
+        for x in (x0, x1):
+            if (x, y) not in occ and (x, y) not in outside:
+                outside.add((x, y))
+                stack.append((x, y))
+    while stack:
+        x, y = stack.pop()
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if x0 <= nx <= x1 and y0 <= ny <= y1 and (nx, ny) not in occ and (nx, ny) not in outside:
+                outside.add((nx, ny))
+                stack.append((nx, ny))
+    holes = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
+             if (x, y) not in occ and (x, y) not in outside]
+    while holes:
+        filled = False
+        for h in list(holes):
+            x, y = h
+            neigh = [vals[(x + dx, y + dy)]
+                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1),
+                                    (1, 1), (1, -1), (-1, 1), (-1, -1))
+                     if (x + dx, y + dy) in vals]
+            if neigh:
+                vals[h] = sum(neigh) / len(neigh)
+                holes.remove(h)
+                filled = True
+        if not filled:
+            break
     return vals
 
 
