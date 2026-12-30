@@ -86,7 +86,7 @@ PAL = {
         wall=("#dcb6a0", "#a4858a", "#5e5878"),
         rail=("#f5dccd", "#7f7892"),
         iron=("#1b1d38", "#46506b"),
-        lamp=("#fff4be", "#ffe27a", "#b98a35"), glow=None, glow_alpha=0.0,
+        lamp=("#d8e4ec", "#a8bccb", "#6f8598"), glow=None, glow_alpha=0.0,
         boat=("#d96046", "#383d58", "#1b1f38", "#ffffff", "#e9edf2", "#aab6d0", "#c9573e",
               "#1f4a6e", "#c07e46", "#8a5638", "#463540", "#f08a55"),
         bld=dict(
