@@ -28,7 +28,7 @@ Opening `index.html` from disk also works. Google Fonts is the only external ass
 
 The banner is drawn procedurally in `tools/banner.py`: a 320×180 canvas scaled 4× with nearest-neighbour to 1280×720, with four 24-second loops (288 frames at 12 fps) for night, dawn, day and dusk.
 
-Phases follow the visitor's local clock, switching at 00:00, 05:00, 08:00, 17:30 and 20:30. During transitions the adjacent loops crossfade; the page loads only the current and next phase. Video is served as WebM (VP9) with an MP4 (H.264) fallback, and a WebP poster stays visible if playback is unavailable.
+Phases follow the visitor's local clock and switch instantly, with no crossfade: night 23:00-05:00, morning 05:00-13:00, day 13:00-17:00 and evening 17:00-23:00. The page loads only the active phase. Video is served as WebM (VP9) with an MP4 (H.264) fallback, and a WebP poster stays visible if playback is unavailable.
 
 Water ripples, clouds, stars, the boat and its smoke move inside the generated frames. The banner comes from code alone; no photographs or AI-generated images are used.
 

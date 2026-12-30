@@ -95,32 +95,18 @@
   showPanel(panelFromHash(), false);
 
   /* ---------------------------------------------------------------------
-     Banner: four 24-second loops. Weights follow the visitor's local clock.
-     00:00 night · 05:00 dawn · 08:00 day · 17:30 dusk · 20:30 night
-     Only the current phase and the next phase are ever loaded.
+     Banner: four 24-second loops, picked from the visitor's local clock.
+     Night 23:00-05:00 · Morning 05:00-13:00 · Day 13:00-17:00 ·
+     Evening 17:00-23:00. Phases switch instantly, with no crossfade.
+     Only one loop is loaded at a time; a WebP poster stays behind it.
      No motion-preference branch: the banner always animates when it can.
      --------------------------------------------------------------------- */
-  const RING = [
-    [0, "night"],
-    [300, "dawn"],
-    [480, "day"],
-    [1050, "dusk"],
-    [1230, "night"],
-    [1440, "night"],
-  ];
-  const LOOP_SECONDS = 24;
-
-  const phaseWeights = (minutes) => {
+  const phaseForMinutes = (minutes) => {
     const m = ((minutes % 1440) + 1440) % 1440;
-    for (let i = 0; i < RING.length - 1; i += 1) {
-      const [t0, p0] = RING[i];
-      const [t1, p1] = RING[i + 1];
-      if (m >= t0 && m < t1) {
-        if (p0 === p1) return { a: p0, b: p0, t: 0 };
-        return { a: p0, b: p1, t: (m - t0) / (t1 - t0) };
-      }
-    }
-    return { a: "night", b: "night", t: 0 };
+    if (m >= 300 && m < 780) return "dawn";
+    if (m >= 780 && m < 1020) return "day";
+    if (m >= 1020 && m < 1380) return "dusk";
+    return "night";
   };
 
   const minutesNow = () => {
@@ -143,43 +129,16 @@
       v1: null,
       v2: null,
       low: null,
-      high: null,
-      t: 0,
-      single: true,
       dominant: null,
     };
 
     const isLive = (v) => Boolean(v && v.ready && !v.failed);
 
     const paint = () => {
-      const lowOk = isLive(state.low);
-      const highOk = !state.single && lowOk && isLive(state.high);
       for (const v of [state.v1, state.v2]) {
         const el = v.el;
         el.style.zIndex = v === state.low ? "1" : "2";
-        if (v === state.low && lowOk) {
-          el.style.opacity = "1";
-        } else if (v === state.high && highOk) {
-          el.style.opacity = String(state.t);
-        } else {
-          el.style.opacity = "0";
-        }
-      }
-    };
-
-    const syncClocks = () => {
-      if (state.single || !isLive(state.low) || !isLive(state.high)) return;
-      const lowEl = state.low.el;
-      const highEl = state.high.el;
-      const t = lowEl.currentTime % LOOP_SECONDS;
-      let diff = Math.abs((highEl.currentTime % LOOP_SECONDS) - t);
-      diff = Math.min(diff, LOOP_SECONDS - diff);
-      if (diff > 0.12) {
-        try {
-          highEl.currentTime = t;
-        } catch (_) {
-          /* metadata not ready yet; the next ready event retries */
-        }
+        el.style.opacity = v === state.low && isLive(v) ? "1" : "0";
       }
     };
 
@@ -265,7 +224,6 @@
       const ready = () => {
         if (!slot.phase || slot.failed) return;
         slot.ready = true;
-        syncClocks();
         paint();
       };
       el.addEventListener("loadedmetadata", ready);
@@ -285,41 +243,19 @@
     state.v2 = makeSlot(videoEls[1]);
 
     const updateBanner = () => {
-      const w = phaseWeights(minutesNow());
-      const single = w.a === w.b;
-      const dominant = single || w.t < 0.5 ? w.a : w.b;
+      const phase = phaseForMinutes(minutesNow());
 
-      if (dominant !== state.dominant) {
-        state.dominant = dominant;
-        poster.src = clipUrl(dominant, "webp");
+      if (phase !== state.dominant) {
+        state.dominant = phase;
+        poster.src = clipUrl(phase, "webp");
       }
 
-      // Reuse whichever element already holds the current dominant phase,
-      // so a phase hand-off never blanks the banner while the next loop loads.
-      let low;
-      let high;
-      if (state.v1.phase === w.a) {
-        low = state.v1;
-        high = state.v2;
-      } else if (state.v2.phase === w.a) {
-        low = state.v2;
-        high = state.v1;
-      } else {
-        low = state.low || state.v1;
-        high = low === state.v1 ? state.v2 : state.v1;
-      }
-      if (low.phase !== w.a) configure(low, w.a);
-      if (single) {
-        unload(high);
-      } else if (high.phase !== w.b) {
-        configure(high, w.b);
-      }
+      const low = state.low || state.v1;
+      const other = low === state.v1 ? state.v2 : state.v1;
+      if (low.phase !== phase) configure(low, phase);
+      unload(other);
 
       state.low = low;
-      state.high = single ? null : high;
-      state.single = single;
-      state.t = w.t;
-      syncClocks();
       paint();
     };
 
@@ -333,10 +269,7 @@
     };
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        updateBanner();
-        syncClocks();
-      }
+      if (!document.hidden) updateBanner();
     });
 
     updateBanner();
