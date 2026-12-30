@@ -1,41 +1,43 @@
 /* Meo — light-only Material 3 Expressive (orange seed #FF9800) on a solid white background. Every state change is instant. */
 
+/* Meo — light-only Material 3 Expressive (cyan seed #00BCD4). Every state change is instant. */
+
 :root {
   color-scheme: light;
 
-  --primary: #8a5000;
-  --primary-strong: #643a00;
+  --primary: #006874;
+  --primary-strong: #004c57;
   --on-primary: #ffffff;
-  --primary-container: #ffdcbe;
-  --on-primary-container: #2d1600;
-  --secondary: #725a3c;
+  --primary-container: #9cecfd;
+  --on-primary-container: #001f25;
+  --secondary: #476369;
   --on-secondary: #ffffff;
-  --secondary-container: #f3e0cb;
-  --on-secondary-container: #28180a;
-  --tertiary: #5d5e5f;
+  --secondary-container: #cde7ed;
+  --on-secondary-container: #0b1e22;
+  --tertiary: #5d5f5f;
   --on-tertiary: #ffffff;
-  --tertiary-container: #e2e2e2;
+  --tertiary-container: #e1e4e4;
   --on-tertiary-container: #1a1c1c;
-  --surface: #f6f5f0;
-  --on-surface: #241a0f;
-  --on-surface-variant: #5f4a2e;
-  --surface-variant: #f0e0cd;
-  --outline: #8a7054;
-  --outline-variant: #d5c2a9;
-  --inverse-surface: #3a2e20;
-  --inverse-on-surface: #fff8f3;
-  --inverse-primary: #ffb86b;
+  --surface: #f2f6f7;
+  --on-surface: #161d1f;
+  --on-surface-variant: #3a5257;
+  --surface-variant: #d9e4e7;
+  --outline: #60797e;
+  --outline-variant: #b7c8cc;
+  --inverse-surface: #273234;
+  --inverse-on-surface: #f0f4f4;
+  --inverse-primary: #88d2e1;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #fcf7f2;
-  --surface-container: #f8f1e9;
-  --surface-container-high: #f2e9de;
-  --surface-container-highest: #ece2d5;
+  --surface-container-low: #f7fafa;
+  --surface-container: #eff4f4;
+  --surface-container-high: #e8eeee;
+  --surface-container-highest: #e1e7e8;
 
   --font-sans: "Google Sans", "Google Sans Text", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* dash-dot focus ring: 16x16 SVG tile (dash 7, gap 3, dot 2, gap 3), 9-sliced with border-image */
-  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%238a5000' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='1.5' fill='none' stroke='%23006874' stroke-width='3' stroke-linecap='round' stroke-dasharray='7 3 2 3'/%3E%3C/svg%3E");
 }
 
 *,
