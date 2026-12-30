@@ -124,7 +124,7 @@ PAL = {
         wall=("#f2c2ac", "#b4899f", "#69588a"),
         rail=("#ffe6d8", "#8b7fb4"),
         iron=("#211f48", "#565288"),
-        lamp=("#fff2c2", "#ffd27a", "#c08540"), glow="#ffc07a", glow_alpha=0.30,
+        lamp=("#d8e4ec", "#a8bccb", "#6f8598"), glow=None, glow_alpha=0.0,
         boat=("#e88d72", "#4a3e68", "#27214c", "#fff0e2", "#e9ccd6", "#b096c4", "#b85e62",
               "#564584", "#c48766", "#8e5e62", "#46365f", "#f2a060"),
         bld=dict(
@@ -453,8 +453,8 @@ CLOUDS = [
     dict(discs=[(38, 57, 3, 2), (42, 55, 4, 3), (46, 57, 3, 2), (42, 59, 5, 1.5)], base=59, amp=1, ph=0.7),
     dict(discs=[(107, 49, 6, 4), (113, 45, 8, 6), (121, 43, 9, 7), (129, 45, 9, 6), (136, 50, 6, 4),
                 (122, 54, 16, 2.5)], base=55, amp=3, ph=4.1),
-    dict(discs=[(99, 62, 4, 3), (105, 58, 6, 5), (112, 59, 5, 4), (115, 62, 3, 2), (107, 64, 10, 2)],
-         base=65, amp=2, ph=0.9),
+    dict(discs=[(95, 66, 4, 3), (101, 62, 6, 5), (108, 63, 5, 4), (111, 66, 3, 2), (103, 68, 10, 2)],
+         base=69, amp=2, ph=0.9),
     dict(discs=[(141, 66, 4, 3), (147, 63, 6, 5), (154, 64, 5, 4), (149, 68, 9, 2)], base=69, amp=2, ph=2.5),
     dict(discs=[(175, 47, 4, 3), (181, 44, 5, 4), (187, 46, 4, 3), (181, 49, 8, 2), (176, 49, 5, 2)],
          base=50, amp=2, ph=5.2),
@@ -531,20 +531,75 @@ def draw_clouds(px, P, f):
     for ci, cl in enumerate(CLOUDS):
         dx = int(round(cl["amp"] * math.sin(ph + cl["ph"])))
         vals = cloud_pixels(cl["discs"], cl["base"], dx)
-        for (x, y), v in vals.items():
-            # flatten and darken the underside a touch
+        if not vals:
+            continue
+        occ = set(vals)
+        xs = [p[0] for p in occ]
+        ys = [p[1] for p in occ]
+        x0, x1 = min(xs) - 2, max(xs) + 2
+        y0, y1 = min(ys) - 2, max(ys) + 2
+        # lighting from the whole silhouette instead of each puff separately:
+        # distance to the cloud edge gives a smooth top-left rim and underside
+        inf = 99.0
+        dist = {}
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                dist[(x, y)] = inf if (x, y) in occ else 0.0
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if (x, y) not in occ:
+                    continue
+                d = dist[(x, y)]
+                if x > x0:
+                    d = min(d, dist[(x - 1, y)] + 1.0)
+                if y > y0:
+                    d = min(d, dist[(x, y - 1)] + 1.0)
+                if x > x0 and y > y0:
+                    d = min(d, dist[(x - 1, y - 1)] + 1.414)
+                if x < x1 and y > y0:
+                    d = min(d, dist[(x + 1, y - 1)] + 1.414)
+                dist[(x, y)] = d
+        for y in range(y1, y0 - 1, -1):
+            for x in range(x1, x0 - 1, -1):
+                if (x, y) not in occ:
+                    continue
+                d = dist[(x, y)]
+                if x < x1:
+                    d = min(d, dist[(x + 1, y)] + 1.0)
+                if y < y1:
+                    d = min(d, dist[(x, y + 1)] + 1.0)
+                if x < x1 and y < y1:
+                    d = min(d, dist[(x + 1, y + 1)] + 1.414)
+                if x > x0 and y < y1:
+                    d = min(d, dist[(x - 1, y + 1)] + 1.414)
+                dist[(x, y)] = d
+        for _ in range(2):
+            nd = {}
+            for x in range(x0, x1 + 1):
+                for y in range(y0, y1 + 1):
+                    ns = [dist[(x + ox, y + oy)]
+                          for ox in (-1, 0, 1) for oy in (-1, 0, 1)
+                          if x0 <= x + ox <= x1 and y0 <= y + oy <= y1]
+                    nd[(x, y)] = sum(ns) / len(ns)
+            dist = nd
+        span = max(1, cl["base"] - y0)
+        for x, y in occ:
+            ny = (y - y0) / span
+            gx = dist.get((x + 1, y), 0) - dist.get((x - 1, y), 0)
+            gy = dist.get((x, y + 1), 0) - dist.get((x, y - 1), 0)
+            v = 0.72 - 0.72 * ny + 0.10 * (gx + gy)
             if y >= cl["base"] - 1:
-                v -= 0.34
+                v -= 0.30
             elif y >= cl["base"] - 3:
-                v -= 0.12
+                v -= 0.10
             v += (hrand(x >> 1, y >> 1, ci * 17 + 3) - 0.5) * 0.14
-            if v > 0.64:
+            if v > 0.56:
                 c = pal[4]
-            elif v > 0.42:
+            elif v > 0.36:
                 c = pal[3]
-            elif v > 0.18:
+            elif v > 0.14:
                 c = pal[2]
-            elif v > -0.04:
+            elif v > -0.06:
                 c = pal[1]
             else:
                 c = pal[0]
@@ -2410,8 +2465,8 @@ def build_streaks(P, phase, lamp_info):
                                      (76, 126, 152, 2, "#4fc4e6", 0.36), (36, 130, 150, 2, "#45a8dc", 0.30),
                                      (12, 142, 168, 2, "#45a8dc", 0.28), (94, 144, 166, 2, "#5fc8e6", 0.30)):
             out.append((x, y0, y1, w, col, x * 0.15, p))
-    if phase != "day":
-        gold = P["lamp"][1] if phase in ("dusk", "night") else "#ffd6a4"
+    if phase in ("dusk", "night"):
+        gold = P["lamp"][1]
         for x, top in BRIDGE_LAMPS:
             for dx in (-3, 3):
                 cx = x + dx
